@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './App.css';
 import axios from 'axios';
 
@@ -19,9 +19,9 @@ function App() {
 
     // Fetch posts
     fetchPosts();
-  }, []);
+  }, [fetchPosts]);
 
-  const fetchPosts = async () => {
+  const fetchPosts = useCallback(async () => {
     try {
       const res = await axios.get(`${backendUrl}/posts`);
       setPosts(res.data);
@@ -30,7 +30,7 @@ function App() {
       console.error('Error fetching posts:', err);
       setLoading(false);
     }
-  };
+  }, [backendUrl]);
 
   const handleInputChange = (e) => {
     setFormData({
